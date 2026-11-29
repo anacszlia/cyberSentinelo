@@ -14,8 +14,11 @@ import os
 import secrets
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from cybersentinel.detectors import Achado, Contexto, analisar
 
@@ -31,9 +34,14 @@ app = FastAPI(
         "Gateway de pagamentos que bloqueia acessos administrativos, "
         "referência insegura, manipulação de pedido, PIX sem assinatura, "
         "cupom repetido, escalonamento, atribuição em massa, força bruta, "
-        "injeção de prompt, XSS e exposição de segredos."
+        "injeção de prompt, XSS e exposição de segredos. "
+        "A loja de demonstração fica em /."
     ),
 )
+
+
+RAIZ = Path(__file__).resolve().parents[2]
+PASTA_ESTATICA = RAIZ / "static"
 
 
 @dataclass
@@ -226,11 +234,17 @@ def emitir_token(usuario: Usuario) -> str:
     return token
 
 
-@app.get("/")
-def raiz() -> dict:
+@app.get("/", include_in_schema=False)
+def loja() -> FileResponse:
+    return FileResponse(PASTA_ESTATICA / "index.html")
+
+
+@app.get("/info")
+def info() -> dict:
     return {
         "nome": "CyberSentinel",
         "descricao": "Gateway de pagamentos com detecção de vulnerabilidades.",
+        "loja": "/",
         "docs": "/docs",
         "saude": "/health",
     }
@@ -597,3 +611,6 @@ def listar_eventos(usuario: Usuario = Depends(usuario_atual)) -> dict:
     if usuario.papel != "admin":
         raise HTTPException(status_code=403, detail="A auditoria exige papel de administrador.")
     return {"eventos": ESTADO.eventos}
+
+
+app.mount("/static", StaticFiles(directory=PASTA_ESTATICA), name="estatico")

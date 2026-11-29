@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberSentinel</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231e5c45'/%3E%3Cpath d='M8 16.5 13.5 22 24 10' fill='none' stroke='%23f4f1ea' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="moldura">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M8 16.5 13.5 22 24 10" fill="none" stroke="currentColor" stroke-width="2"></path>
+        </svg>
+        <div>
+          <strong>CyberSentinel</strong>
+          <small id="saude">conectando</small>
+        </div>
+      </div>
+      <nav id="nav" aria-label="Seções"></nav>
+      <div id="sessao" class="sessao"></div>
+    </header>
+    <button id="aviso" class="aviso" type="button" hidden></button>
+    <main id="app">
+      <noscript><p>Ative o JavaScript para usar a loja.</p></noscript>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
