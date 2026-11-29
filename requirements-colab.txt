@@ -1,0 +1,4 @@
+transformers>=4.46,<5
+sentencepiece>=0.2
+crewai>=1.2,<2
+matplotlib>=3.8
